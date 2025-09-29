@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kelas Coding Anak | komputera.edu</title>
+  <meta name="description" content="Kelas coding online untuk anak 7–15 tahun. Belajar membuat game, aplikasi, dan logika komputer dengan cara yang seru dan aman." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b1020;
+      --bg-soft: #121833;
+      --card: #0f1530;
+      --text: #e6e8ef;
+      --muted: #aab0c3;
+      --brand: #6ee7b7; /* teal-300 */
+      --brand-2: #60a5fa; /* blue-400 */
+      --danger: #f97373;
+      --ring: rgba(110,231,183,0.4);
+    }
+    *{ box-sizing: border-box; }
+    html,body{ height:100%;}
+    body{
+      margin:0; font-family:'Plus Jakarta Sans', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+      color:var(--text); background: radial-gradient(1200px 800px at 80% -10%, rgba(96,165,250,0.25), transparent 60%),
+              radial-gradient(1000px 700px at -10% 10%, rgba(110,231,183,0.2), transparent 50%),
+              var(--bg);
+      line-height:1.6;
+    }
+    a{ color:inherit; text-decoration:none; }
+    img{ max-width:100%; display:block; }
+
+    /* Layout */
+    .container{ width: min(1100px, 92%); margin-inline:auto; }
+    header{ position:sticky; top:0; z-index:40; backdrop-filter: blur(8px); background:linear-gradient(180deg, rgba(11,16,32,0.85), rgba(11,16,32,0.55)); border-bottom:1px solid rgba(255,255,255,0.06); }
+    .nav{ display:flex; align-items:center; justify-content:space-between; padding:14px 0; }
+    .brand{ display:flex; gap:10px; align-items:center; font-weight:800; letter-spacing:0.3px; }
+    .brand .logo{ width:34px; height:34px; border-radius:10px; background: conic-gradient(from 210deg, var(--brand), var(--brand-2)); box-shadow:0 0 0 3px rgba(255,255,255,0.06) inset; }
+
+    .menu{ display:flex; gap:22px; align-items:center; }
+    .menu a{ opacity:0.9; }
+    .btn{ display:inline-flex; gap:10px; align-items:center; justify-content:center; padding:12px 16px; border-radius:14px; border:1px solid rgba(255,255,255,0.1); background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); box-shadow: 0 4px 20px rgba(0,0,0,0.25), 0 0 0 0 rgba(110,231,183,0); transition: box-shadow .2s, transform .06s; }
+    .btn:hover{ box-shadow: 0 8px 28px rgba(0,0,0,0.35), 0 0 0 8px var(--ring); }
+    .btn.primary{ background:linear-gradient(180deg, rgba(110,231,183,0.25), rgba(96,165,250,0.25)); border-color: rgba(255,255,255,0.2); }
+
+    /* Hero */
+    .hero{ padding:64px 0 36px; position:relative; overflow:hidden; }
+    .hero-grid{ display:grid; grid-template-columns: 1.15fr 0.85fr; gap:36px; align-items:center; }
+    .eyebrow{ display:inline-flex; align-items:center; gap:8px; background:rgba(96,165,250,0.15); border:1px solid rgba(96,165,250,0.35); color:#dceafe; padding:6px 10px; border-radius:999px; font-size:12px; letter-spacing:0.3px; }
+    h1{ font-size: clamp(28px, 5vw, 48px); line-height:1.15; margin:14px 0 10px; }
+    .lead{ font-size: clamp(15px, 2.4vw, 18px); color: var(--muted); margin: 6px 0 22px; }
+    .hero-cta{ display:flex; gap:14px; flex-wrap:wrap; }
+    .hero-card{ background:linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)); border:1px solid rgba(255,255,255,0.08); border-radius:18px; padding:18px; display:grid; grid-template-columns: 64px 1fr; gap:14px; align-items:center; box-shadow:0 12px 40px rgba(0,0,0,0.35); }
+    .hero-card .emoji{ font-size:36px; }
+    .hero-badges{ display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+    .badge{ font-size:12px; padding:6px 10px; border-radius:999px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.04); color:#cdd3e6; }
+
+    /* Sections */
+    section{ padding:50px 0; }
+    .section-title{ font-size: clamp(22px, 3.8vw, 34px); margin:0 0 10px; }
+    .section-sub{ color:var(--muted); margin:0 0 28px; }
+    .cards{ display:grid; grid-template-columns: repeat(12, 1fr); gap:16px; }
+    .card{ grid-column: span 4; background:linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)); border:1px solid rgba(255,255,255,0.08); border-radius:18px; padding:18px; box-shadow:0 8px 28px rgba(0,0,0,0.3); }
+    .card h3{ margin:6px 0 6px; font-size:18px; }
+    .card p{ color:var(--muted); margin:0; }
+
+    /* Pricing */
+    .pricing{ display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap:16px; align-items:stretch; }
+    .price-card{ background:linear-gradient(180deg, rgba(110,231,183,0.08), rgba(255,255,255,0.02)); border:1px solid rgba(255,255,255,0.1); border-radius:22px; padding:22px; display:flex; flex-direction:column; gap:10px; box-shadow: 0 12px 40px rgba(0,0,0,0.35); }
+    .price-card.pop{ outline: 2px solid rgba(110,231,183,0.35); }
+    .price{ font-size:32px; font-weight:800; }
+    .ul{ margin:0; padding-left:18px; color:var(--muted); }
+
+    /* FAQ */
+    .faq{ display:grid; gap:10px; }
+    details{ background:linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:12px 14px; }
+    details[open]{ outline: 2px solid rgba(96,165,250,0.35); }
+    summary{ cursor:pointer; font-weight:600; }
+
+    /* Footer */
+    footer{ padding:30px 0 50px; color:#c6cbe0; border-top:1px solid rgba(255,255,255,0.06); background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent); }
+
+    /* Responsive */
+    .mobile-only{ display:none; }
+    @media (max-width: 900px){
+      .hero-grid{ grid-template-columns: 1fr; padding-top:10px; }
+      .cards .card{ grid-column: span 12; }
+      .pricing{ grid-template-columns: 1fr; }
+      .menu{ display:none; }
+      .mobile-only{ display:inline-flex; }
+    }
+
+    /* Tiny helpers */
+    .sep{ height:1px; background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.18), rgba(255,255,255,0)); margin:24px 0; }
+    .note{ font-size:12px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <a href="#home" aria-label="Komputera Home">Komputera</a>
+      </div>
+      <nav class="menu" aria-label="Menu utama">
+        <a href="#program">Program</a>
+        <a href="#kurikulum">Kurikulum</a>
+        <a href="#jadwal">Jadwal & Harga</a>
+        <a href="#testimoni">Testimoni</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn primary" href="#daftar">Daftar</a>
+      </nav>
+      <a class="btn mobile-only" href="#daftar" aria-label="Tombol daftar">Daftar</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Kelas Online • Usia 5–12</span>
+        <h1>Belajar Coding jadi <span style="background:linear-gradient(90deg, var(--brand), var(--brand-2)); -webkit-background-clip:text; background-clip:text; color:transparent;">seru</span> & <span style="background:linear-gradient(90deg, #fde68a, #fdba74); -webkit-background-clip:text; background-clip:text; color:transparent;">bermakna</span>.</h1>
+        <p class="lead">Anak membuat <strong>game, aplikasi, dan animasi</strong> sambil mengasah <em>problem solving</em>, kreativitas, dan kerja tim. Mentor adalah guru informatika berpengalaman.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#daftar">Coba Kelas Gratis</a>
+          <a class="btn" href="#kurikulum">Lihat Kurikulum</a>
+        </div>
+        <div class="hero-badges">
+          <span class="badge">Kelas kecil (maks. 10 siswa)</span>
+          <span class="badge">Live via Zoom/Meet</span>
+          <span class="badge">Modul & proyek nyata</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="hero-card" role="img" aria-label="Ilustrasi anak belajar coding dengan laptop">
+          <div class="emoji">🧑🏻‍💻</div>
+          <div>
+            <strong>Project of the Week:</strong>
+            <div>"Catch The Fruit" — game sederhana untuk memahami <em>event</em> & variabel.</div>
+            <div class="hero-badges">
+              <span class="badge">Scratch Jr</span>
+              <span class="badge">Scratch</span>
+              <span class="badge">Code.org</span>
+            </div>
+          </div>
+        </div>
+        <p class="note" style="margin-top:12px">Tidak perlu pengalaman sebelumnya. Perangkat: laptop/PC & internet stabil.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Program -->
+  <section id="program">
+    <div class="container">
+      <h2 class="section-title">Mengapa pilih Komputera Coding Class?</h2>
+      <p class="section-sub">Pendekatan yang menyenangkan, berorientasi proyek, dan aman bagi anak.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>Belajar lewat Proyek</h3>
+          <p>Anak langsung praktik membuat game & aplikasi sederhana setiap pertemuan.</p>
+        </div>
+        <div class="card">
+          <h3>Kurikulum Bertingkat</h3>
+          <p>Dari level pemula hingga lanjut. Kelulusan 10 pertemuan → naik level.</p>
+        </div>
+        <div class="card">
+          <h3>Portofolio Nyata</h3>
+          <p>Setiap siswa memiliki halaman karya untuk dibagikan ke orang tua.</p>
+        </div>
+        <div class="card">
+          <h3>Metode Fun & Aman</h3>
+          <p>Interaktif, gamified, dan penggunaan internet yang ramah anak.</p>
+        </div>
+        <div class="card">
+          <h3>Guru Berpengalaman</h3>
+          <p>9+ tahun mengajar Informatika di SMA/SMK, sabar dan komunikatif.</p>
+        </div>
+        <div class="card">
+          <h3>Jadwal Fleksibel</h3>
+          <p>Pilih kelas sore/akhir pekan. Rekaman tersedia untuk review.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kurikulum -->
+  <section id="kurikulum">
+    <div class="container">
+      <h2 class="section-title">Kurikulum Berjenjang</h2>
+      <p class="section-sub">Setiap level terdiri dari 10 pertemuan (60–90 menit) dan berakhir dengan proyek akhir.</p>
+      <div class="cards">
+        <div class="card">
+          <p>Level 1</p>
+          <h3>KidoCode — Scratch Jr</h3>
+          <p>Target :</p>
+          <p>Anak bisa membuat animasi sederhana</p>
+          <p>Anak bisa membuat game mini berbasis gerakan</p>
+          <p>Anak bisa membuat cerita interaktif dengan Scratch Jr</p>
+        </div>
+        <div class="card">
+          <p>Level 2</p>
+          <h3>CodeFun — Scratch </h3>
+           <p>Target :</p>
+          <p>Anak bisa membuat game sederhana dengan gerakan dasar</p>
+          <p>Anak bisa menggunakan logika if/then dan loop</p>
+          <p>Anak bisa membuat cerita/game dengan lebih dari 1 level/scene</p>
+        </div>
+        <div class="card">
+          <p>Level 3</p>
+          <h3>CodeHero — Code.org</h3>
+           <p>Target :</p>
+          <p>Anak bisa menyelesaikan puzzle pemrograman di Code.org</p>
+          <p>Anak bisa membuat game dengan interaksi lebih kompleks</p>
+          <p>Anak bisa membuat proyek final yang dipresentasikan</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sep container"></div>
+
+  <!-- Harga & Jadwal -->
+  <section id="jadwal">
+    <div class="container">
+      <h2 class="section-title">Jadwal & Harga</h2>
+      <p class="section-sub">Kelas berjalan setiap minggu. Pilih paket yang sesuai kebutuhan.</p>
+      <div class="pricing">
+        <div class="price-card">
+          <h3>Paket Single</h3>
+          <div class="price">Rp149.000<span class="note">/pertemuan</span></div>
+          <ul class="ul">
+            <li>Bayar per sesi</li>
+            <li>Live class 60–90 menit</li>
+            <li>Materi & rekaman kelas</li>
+          </ul>
+          <a class="btn" href="#daftar">Pilih Paket</a>
+        </div>
+        <div class="price-card pop">
+          <h3>Paket Level (10x)</h3>
+          <div class="price">Rp1.290.000<span class="note">/level</span></div>
+          <ul class="ul">
+            <li>10 pertemuan terjadwal</li>
+            <li>Proyek akhir & sertifikat</li>
+            <li>Kelas kecil (≤10 siswa)</li>
+          </ul>
+          <a class="btn primary" href="#daftar">Paket Terpopuler</a>
+        </div>
+        <div class="price-card">
+          <h3>Privat 1-on-1</h3>
+          <div class="price">Rp249.000<span class="note">/pertemuan</span></div>
+          <ul class="ul">
+            <li>Jadwal fleksibel</li>
+            <li>Kurikulum personal</li>
+            <li>Mentor khusus</li>
+          </ul>
+          <a class="btn" href="#daftar">Pilih Paket</a>
+        </div>
+      </div>
+      <p class="note" style="margin-top:8px">Dapatkan potongan harga untuk 5 orang pendaftar pertama</p>
+    </div>
+  </section>
+
+  <!-- Testimoni -->
+  <section id="testimoni">
+    <div class="container">
+      <h2 class="section-title">Apa kata orang tua?</h2>
+      <p class="section-sub">Pengalaman mereka setelah anak mengikuti kelas.</p>
+      <div class="cards">
+        <div class="card">
+          <p>“Anak saya jadi semangat belajar. Setiap minggu ada karya baru yang bisa langsung kami coba.”</p>
+          <p class="note">— Ibu Rani</p>
+        </div>
+        <div class="card">
+          <p>“Mentornya sabar dan komunikatif. Konsep sulit jadi mudah dipahami.”</p>
+          <p class="note">— Bapak Aldi</p>
+        </div>
+        <div class="card">
+          <p>“Portofolionya membantu saat daftar ke lomba IT di sekolah.”</p>
+          <p class="note">— Ibu Siska</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <h2 class="section-title">Pertanyaan yang sering diajukan</h2>
+      <div class="faq">
+        <details>
+          <summary>Apakah perlu pengalaman coding sebelumnya?</summary>
+          <div>Tidak. Level pemula dirancang untuk nol pengalaman.</div>
+        </details>
+        <details>
+          <summary>Platform apa yang digunakan?</summary>
+          <div>Scratch, code.org, dan JavaScript dasar untuk level lanjutan.</div>
+        </details>
+        <details>
+          <summary>Berapa kebutuhan perangkat?</summary>
+          <div>Laptop/PC dengan koneksi internet stabil, headset/mic disarankan.</div>
+        </details>
+        <details>
+          <summary>Apakah ada sertifikat?</summary>
+          <div>Ya, setelah menyelesaikan 1 level (10x) dan proyek akhir.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form Pendaftaran -->
+  <section id="daftar">
+    <div class="container">
+      <h2 class="section-title">Daftar Kelas</h2>
+      <p class="section-sub">Isi formulir singkat di bawah ini. Kami akan menghubungi lewat WhatsApp dalam 24 jam.</p>
+      <form class="card" action="https://formsubmit.co" method="POST" onsubmit="return handleSubmit(event)">
+        <!-- TODO: ganti dengan action form Anda atau integrasi ke WhatsApp/Google Form -->
+        <input type="hidden" name="_subject" value="Pendaftaran Kelas Coding Anak"/>
+        <div style="display:grid; gap:12px; grid-template-columns: repeat(2, minmax(0,1fr));">
+          <label>Nama Orang Tua<br>
+            <input required name="orangtua" class="input" placeholder="Nama lengkap" />
+          </label>
+          <label>WhatsApp<br>
+            <input required name="wa" class="input" placeholder="08xxxxxxxxxx" />
+          </label>
+          <label>Nama Anak<br>
+            <input required name="anak" class="input" placeholder="Nama anak" />
+          </label>
+          <label>Usia Anak<br>
+            <input required type="number" min="5" max="17" name="usia" class="input" placeholder="7" />
+          </label>
+          <label style="grid-column:1/-1">Pilih Level<br>
+            <select name="level" class="input">
+              <option>Level 1 — Pemula</option>
+              <option>Level 2 — Dasar</option>
+              <option>Level 3 — Menengah</option>
+              <option>Level 4 — Web Dasar</option>
+              <option>Level 5 — App & Data</option>
+              <option>Level 6 — Lanjutan</option>
+            </select>
+          </label>
+          <label style="grid-column:1/-1">Catatan Tambahan<br>
+            <textarea name="catatan" class="input" rows="4" placeholder="Ceritakan minat anak, jadwal yang diinginkan, dll."></textarea>
+          </label>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:10px; align-items:center;">
+          <button class="btn primary" type="submit">Kirim Pendaftaran</button>
+          <a class="btn" href="https://wa.me/6281234567890" target="_blank" rel="noopener">Tanya via WhatsApp</a>
+          <span class="note">Dengan mengirim, Anda menyetujui kebijakan privasi.</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:grid; gap:12px; grid-template-columns: 1fr;">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div class="brand"><div class="logo"></div><span>Fun Code Lab</span></div>
+        <span class="note">© <span id="year"></span> Fun Code Lab. Semua hak cipta.</span>
+      </div>
+      <div style="display:flex; gap:16px; flex-wrap:wrap;">
+        <a href="#kebijakan" class="note">Kebijakan Privasi</a>
+        <a href="#terms" class="note">Syarat & Ketentuan</a>
+        <a href="mailto:hallo@funcodelab.id" class="note">hallo@funcodelab.id</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Tahun berjalan
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Aksesibilitas untuk focus ring pada tombol via keyboard
+    const buttons = document.querySelectorAll('.btn');
+    buttons.forEach(btn => {
+      btn.addEventListener('focus', ()=> btn.style.boxShadow = '0 8px 28px rgba(0,0,0,0.35), 0 0 0 8px var(--ring)');
+      btn.addEventListener('blur',  ()=> btn.style.boxShadow = '');
+    });
+
+    // Validasi ringan & contoh redirect WA
+    function handleSubmit(e){
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      // Contoh: kirim ke WhatsApp
+      const pesan = encodeURIComponent(`Halo, saya ${data.orangtua}.\nIngin daftar anak: ${data.anak} (usia ${data.usia})\nLevel: ${data.level}\nWA: ${data.wa}\nCatatan: ${data.catatan || '-'}\nSumber: Website Fun Code Lab`);
+      window.open(`https://wa.me/6281234567890?text=${pesan}`, '_blank');
+      // Jika ingin tetap submit ke backend, hapus return false di bawah dan set action form.
+      return false;
+    }
+
+    // Polyfill kecil untuk :focus-visible di beberapa browser lama
+    (function(){
+      let mouseDown = false;
+      document.addEventListener('mousedown', ()=> mouseDown = true);
+      document.addEventListener('keydown', ()=> mouseDown = false);
+      document.body.addEventListener('focusin', e => {
+        if(mouseDown) e.target.classList.remove('focus-visible');
+        else e.target.classList.add('focus-visible');
+      });
+    })();
+
+    // Tambah class .input styling secara dinamis
+    document.querySelectorAll('input, select, textarea').forEach(el =>{
+      el.classList.add('input');
+    });
+  </script>
+
+  <style>
+    /* Input styling (diletakkan di akhir agar override) */
+    .input{ width:100%; margin-top:6px; padding:12px 14px; color:var(--text); background:var(--card); border:1px solid rgba(255,255,255,0.12); border-radius:12px; outline:none; }
+    .input:focus{ border-color: rgba(110,231,183,0.55); box-shadow:0 0 0 4px var(--ring); }
+    .focus-visible{ box-shadow:0 0 0 4px var(--ring) !important; }
+  </style>
+</body>
+</html>
